@@ -1,44 +1,52 @@
 ***
-with gzip(3)
+server.conf
 ```
-[root@cloud wrk]# wrk -t 12 -c 200 -d 30s "http://swoole.test.lo/?a=1&b=2&c=111134"
-Running 30s test @ http://swoole.test.lo/?a=1&b=2&c=111134
-  12 threads and 200 connections
-  Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency    41.98ms   29.47ms 189.22ms   67.30%
-    Req/Sec   402.32     71.79   777.00     75.36%
-  144269 requests in 30.02s, 30.82MB read
-Requests/sec:   4805.76
-Transfer/sec:      1.03MB
-[root@cloud wrk]# date
-Tue Mar 29 17:19:28 CST 2016
+[swoole]
+open_cpu_affinity=0
+backlog=128
+dispatch_mode=3
+worker_num=3
+daemonize = 0
+open_tcp_nodelay = 1
+task_worker_num=8
+open_tcp_keepalive=1
+tcp_keepidle=5
+tcp_keepcount=3
+tcp_keepinterval=3
+heartbeat_check_interval=5,
+heartbeat_idle_time=10,
+task_max_request= 10000
+log_file=/tmp/swoole.log
+
+[server]
+listen=*:9002
+master_process_name=swoole-master
+manager_process_name=swoole-manager
+worker_process_name=swoole-worker-%d
+task_worker_process_name=swoole-task-worker-%d
+```
+
+kernel parameter
+```
+ulimit -n 100000
+sysctl -w net.ipv4.tcp_timestamps=1 
+sysctl -w net.ipv4.tcp_tw_recycle=1
+sysctl -w net.unix.max_dgram_qlen = 100
+sysctl -w net.ipv4.tcp_tw_reuse=1
 ```
 
 without gzip
 ```
-[root@cloud wrk]# wrk -t 12 -c 200 -d 30s "http://swoole.test.lo/?a=1&b=2&c=111134"
-Running 30s test @ http://swoole.test.lo/?a=1&b=2&c=111134
+[root@cloud Ypf]# wrk -t 12 -c 200 -d 30s "http://127.0.0.1:9002/?a=1&b=2&c=111134"
+Running 30s test @ http://127.0.0.1:9002/?a=1&b=2&c=111134
   12 threads and 200 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency    40.31ms   27.51ms 192.77ms   67.77%
-    Req/Sec   415.75     75.95     0.94k    75.47%
-  149095 requests in 30.03s, 30.14MB read
-Requests/sec:   4964.67
-Transfer/sec:      1.00MB
-[root@cloud wrk]# date
-Tue Mar 29 17:17:23 CST 2016
+    Latency     8.96ms   15.76ms   1.42s    99.31%
+    Req/Sec     1.89k   754.67     7.69k    71.29%
+  671762 requests in 30.08s, 133.89MB read
+  Socket errors: connect 0, read 0, write 0, timeout 14
+Requests/sec:  22330.01
+Transfer/sec:      4.45MB
+
 ```
-with header,gzip(3)
 ```
-[root@cloud wrk]# wrk -t 12 -c 200 -d 30s "http://swoole.test.lo/?a=1&b=2&c=111134"
-Running 30s test @ http://swoole.test.lo/?a=1&b=2&c=111134
-  12 threads and 200 connections
-  Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency   155.59ms  127.10ms   1.83s    96.16%
-    Req/Sec   107.93     66.21   630.00     83.02%
-  37868 requests in 30.05s, 7.80MB read
-  Socket errors: connect 0, read 0, write 0, timeout 45
-Requests/sec:   1259.97
-Transfer/sec:    265.78KB
-[root@cloud wrk]# date
-Tue Mar 29 17:26:28 CST 2016
