@@ -50,7 +50,28 @@ Transfer/sec:      4.45MB
 
 ```
 
-on centos7.2 ,kernel: 4.5
+on centos7.2 ,kernel: 4.5, swoole 1.8.4
+```
+<?php
+$http = new swoole_http_server("127.0.0.1", 9501);
+$http->on('request', function ($request, $response) {
+    //$response->header("Server", "Swoole-Testing");
+    $response->end("<h1>Hello Swoole. #".rand(1000, 9999)."</h1>");
+});
+$http->start();
+/*
+[millken@localhost wrk]$ ./wrk -t 12 -c 200 -d 30s "http://127.0.0.1:9501/?a=1&b=2&c=111134"
+Running 30s test @ http://127.0.0.1:9501/?a=1&b=2&c=111134
+  12 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     1.59ms    1.40ms  23.73ms   89.90%
+    Req/Sec    11.38k     1.25k   45.42k    84.09%
+  4080124 requests in 30.09s, 704.29MB read
+Requests/sec: 135593.48
+Transfer/sec:     23.41MB
+*/
+```
+ypf 
 ```
 [millken@localhost wrk]$ ./wrk -t 12 -c 200 -d 30s "http://127.0.0.1:9002/?a=1&b=2&c=111134"
 Running 30s test @ http://127.0.0.1:9002/?a=1&b=2&c=111134
