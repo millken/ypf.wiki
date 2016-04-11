@@ -49,4 +49,16 @@ Requests/sec:  22330.01
 Transfer/sec:      4.45MB
 
 ```
+
+on centos7.2 ,kernel: 4.5
+```
+[millken@localhost wrk]$ ./wrk -t 12 -c 200 -d 30s "http://127.0.0.1:9002/?a=1&b=2&c=111134"
+Running 30s test @ http://127.0.0.1:9002/?a=1&b=2&c=111134
+  12 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     5.06ms    1.98ms  46.12ms   65.07%
+    Req/Sec     3.19k   515.04     4.44k    68.17%
+  1142436 requests in 30.02s, 227.71MB read
+Requests/sec:  38054.83
+Transfer/sec:      7.59MB
 ```
