@@ -17,6 +17,9 @@ heartbeat_check_interval=5,
 heartbeat_idle_time=10,
 task_max_request= 10000
 log_file=/tmp/swoole.log
+ssl_cert_file = a.crt
+ssl_key_file = a.key
+ssl_ciphers = ""
 
 [server]
 listen=*:9002
