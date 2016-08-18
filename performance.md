@@ -23,6 +23,7 @@ ssl_ciphers = ""
 
 [server]
 listen=*:9002
+ssl_listen=*:9003
 master_process_name=swoole-master
 manager_process_name=swoole-manager
 worker_process_name=swoole-worker-%d
