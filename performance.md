@@ -35,7 +35,7 @@ kernel parameter
 ulimit -n 100000
 sysctl -w net.ipv4.tcp_timestamps=1 
 sysctl -w net.ipv4.tcp_tw_recycle=1
-sysctl -w net.unix.max_dgram_qlen = 100
+sysctl -w net.unix.max_dgram_qlen=100
 sysctl -w net.ipv4.tcp_tw_reuse=1
 ```
 
