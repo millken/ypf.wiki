@@ -75,7 +75,20 @@ Requests/sec: 135593.48
 Transfer/sec:     23.41MB
 */
 ```
-ypf with session 2018-9-20 21:44
+ypf clean 2018-9-20 20:33
+```
+ wrk -t 20 -c 200 -d 30s "http://127.0.0.1:8080/"
+Running 30s test @ http://127.0.0.1:8080/
+  20 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     2.16ms    1.94ms  40.97ms   88.56%
+    Req/Sec     5.50k   521.94    19.49k    86.64%
+  3289431 requests in 30.10s, 501.93MB read
+Requests/sec: 109285.69
+Transfer/sec:     16.68MB
+```
+
+ypf with https://github.com/middlewares/php-session 2018-9-20 21:44
 ```
 $wrk -t 20 -c 200 -d 30s "http://127.0.0.1:8080/hello/aasdfadf" 
 Running 30s test @ http://127.0.0.1:8080/hello/aasdfadf
@@ -88,3 +101,4 @@ Requests/sec:  76305.63
 Transfer/sec:     12.15MB
 
 ```
+
