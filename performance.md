@@ -75,15 +75,16 @@ Requests/sec: 135593.48
 Transfer/sec:     23.41MB
 */
 ```
-ypf 
+ypf with session 2018-9-20 21:44
 ```
-[millken@localhost wrk]$ ./wrk -t 12 -c 200 -d 30s "http://127.0.0.1:9002/?a=1&b=2&c=111134"
-Running 30s test @ http://127.0.0.1:9002/?a=1&b=2&c=111134
-  12 threads and 200 connections
+$wrk -t 20 -c 200 -d 30s "http://127.0.0.1:8080/hello/aasdfadf" 
+Running 30s test @ http://127.0.0.1:8080/hello/aasdfadf
+  20 threads and 200 connections
   Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency     5.06ms    1.98ms  46.12ms   65.07%
-    Req/Sec     3.19k   515.04     4.44k    68.17%
-  1142436 requests in 30.02s, 227.71MB read
-Requests/sec:  38054.83
-Transfer/sec:      7.59MB
+    Latency     2.95ms    2.30ms  45.84ms   87.89%
+    Req/Sec     3.84k   212.67     4.83k    71.94%
+  2297222 requests in 30.11s, 365.86MB read
+Requests/sec:  76305.63
+Transfer/sec:     12.15MB
+
 ```
