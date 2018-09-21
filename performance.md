@@ -102,3 +102,14 @@ Transfer/sec:     12.15MB
 
 ```
 
+ypf with ypf/session 2018-9-21 23:42
+```
+$wrk -t 20 -c 200 -d 30s "http://127.0.0.1:8080/"Running 30s test @ http://127.0.0.1:8080/
+  20 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     2.53ms    2.04ms  32.63ms   88.24%
+    Req/Sec     4.53k   256.27     9.13k    79.40%
+  2710042 requests in 30.10s, 845.13MB read
+Requests/sec:  90034.23
+Transfer/sec:     28.08MB
+```
