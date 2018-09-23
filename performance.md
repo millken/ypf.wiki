@@ -113,3 +113,27 @@ $wrk -t 20 -c 200 -d 30s "http://127.0.0.1:8080/"Running 30s test @ http://127.0
 Requests/sec:  90034.23
 Transfer/sec:     28.08MB
 ```
+ypf with template test
+```
+//latte 2018-9-23 23:52
+# wrk -t 20 -c 200 -d 20s "http://cloud.test.com/server-price"
+Running 20s test @ http://cloud.test.com/server-price
+  20 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     5.88ms    5.42ms  46.44ms   83.00%
+    Req/Sec     2.03k   202.62     4.57k    79.15%
+  811687 requests in 20.10s, 7.92GB read
+Requests/sec:  40382.63
+Transfer/sec:    403.26MB
+//no template 2018-9-23 23:52
+# wrk -t 20 -c 200 -d 20s "http://cloud.test.com/server-price"
+Running 20s test @ http://cloud.test.com/server-price
+  20 threads and 200 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency     2.99ms    2.76ms  29.52ms   86.89%
+    Req/Sec     4.00k   309.64     8.38k    82.24%
+  1598095 requests in 20.10s, 486.18MB read
+Requests/sec:  79509.10
+Transfer/sec:     24.19MB
+
+```
